@@ -351,11 +351,11 @@ class CalculationServiceHeatPump(HelicsSimulationExecutor):
 
         # Raise errors if the values are still not within boundaries
         if (dhw_tank_temperature < lower_bound_dhw_tank) or (dhw_tank_temperature > upper_bound_dhw_tank):
-            raise ValueError(f"Heat pump {esdl_id} is charged over/under its dhw capacity")
+            LOGGER.warning(f"Heat pump {esdl_id} is charged over/under its dhw capacity")
         if (buffer_temperature < lower_bound_buffer) or (buffer_temperature > upper_bound_buffer):
-            raise ValueError(f"Heat pump {esdl_id} is charged over/under its buffer capacity")
+            LOGGER.warning(f"Heat pump {esdl_id} is charged over/under its buffer capacity")
         if house_temperatures[0] < lower_bound_house:
-            raise ValueError(f"Heat pump {esdl_id} is charged over/under its house capacity")
+            LOGGER.warning(f"Heat pump {esdl_id} is charged over/under its house capacity")
 
         # Save as state
         dhw_tank.temperature = dhw_tank_temperature
